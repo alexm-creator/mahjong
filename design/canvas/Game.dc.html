@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Mahjong Classic — игровое поле</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Marcellus&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.tbtn{position:absolute;padding:0;border:0;background:none;border-radius:6px}
+.tbtn:focus-visible{outline:3px solid #F4EEDF;outline-offset:2px}
+</style>
+</helmet>
+<div style="position: relative; width: 412px; height: 915px; box-sizing: border-box; background: {{th.bg}}; color: #F4EEDF; font-family: 'Manrope', sans-serif; display: flex; flex-direction: column; overflow: hidden;">
+
+<div style="display: flex; align-items: center; gap: 8px; padding: 24px 12px 8px;">
+<a href="Main.dc.html" aria-label="Назад" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center;">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+</a>
+<div style="display: flex; flex-direction: column; flex-grow: 1;">
+<span style="font-size: 20px; font-weight: 800; line-height: 1.25;">Уровень 15</span>
+<span style="font-size: 13px; font-weight: 600; color: {{th.muted}};">Черепаха · Нефритовый сад</span>
+</div>
+<button aria-label="Новая раздача" onClick="{{newGame}}" style="width: 48px; height: 48px; border-radius: 24px; border: 0; background: transparent; color: #F4EEDF; display: flex; align-items: center; justify-content: center;">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+</button>
+<button aria-label="Пауза" onClick="{{togglePause}}" style="width: 48px; height: 48px; border-radius: 24px; border: 0; background: {{th.card}}; color: #F4EEDF; display: flex; align-items: center; justify-content: center;">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+</button>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat({{statCols}}, minmax(0, 1fr)); gap: 8px; padding: 4px 16px 12px;">
+<sc-if value="{{showTimer}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; align-items: center; padding: 8px 0; border-radius: 16px; background: {{th.card}};">
+<span style="font-size: 12px; font-weight: 600; color: {{th.muted}};">Время</span>
+<span style="font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums;">{{time}}</span>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; align-items: center; padding: 8px 0; border-radius: 16px; background: {{th.card}};">
+<span style="font-size: 12px; font-weight: 600; color: {{th.muted}};">Очки</span>
+<span style="font-size: 20px; font-weight: 800; color: #E0B354; font-variant-numeric: tabular-nums;">{{score}}</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; padding: 8px 0; border-radius: 16px; background: {{th.card}};">
+<span style="font-size: 12px; font-weight: 600; color: {{th.muted}};">Осталось</span>
+<span style="font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums;">{{left}}</span>
+</div>
+</div>
+
+<div style="flex-grow: 1; margin: 0 12px; border-radius: 28px; background: {{th.board}}; box-shadow: inset 0 0 0 1px {{th.tonal}}, inset 0 10px 30px rgba(0,0,0,.25); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; position: relative;">
+<div style="width: 100%; overflow-x: auto; display: flex; padding: 4px 0;">
+<div style="position: relative; flex-shrink: 0; margin: 0 auto; width: {{boardW}}px; height: {{boardH}}px;">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="12">
+<button class="tbtn" aria-label="{{t.label}}" onClick="{{t.tap}}" style="left: {{t.x}}px; top: {{t.y}}px; width: {{tw}}px; height: {{tileH}}px;">
+<dc-import name="Tile" face="{{t.face}}" state="{{t.state}}" size="{{fs}}" hint-size="47px,62px"></dc-import>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="font-size: 14px; font-weight: 700; color: {{statusColor}}; min-height: 20px;">{{status}}</div>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}">
+<div role="status" style="position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); padding: 10px 18px; border-radius: 20px; background: #F4EEDF; color: {{th.bg}}; font-size: 14px; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.3);">{{toast}}</div>
+</sc-if>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 16px 16px 28px;">
+<button onClick="{{undo}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 76px; border-radius: 22px; border: 0; background: {{th.tonal}}; color: #F4EEDF; font-size: 14px; font-weight: 700;">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+Отмена</button>
+<button onClick="{{hint}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 76px; border-radius: 22px; border: 0; background: #E0B354; color: #1B1A14; font-size: 14px; font-weight: 800; box-shadow: 0 5px 0 #A57A24;">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+Подсказка
+<span style="position: absolute; top: 8px; right: 12px; min-width: 22px; height: 22px; border-radius: 11px; background: #C8372D; color: #FFFFFF; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center;">{{hints}}</span>
+</button>
+<button onClick="{{shuffle}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 76px; border-radius: 22px; border: 0; background: {{th.tonal}}; color: #F4EEDF; font-size: 14px; font-weight: 700;">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+Перемешать
+<span style="position: absolute; top: 8px; right: 12px; min-width: 22px; height: 22px; border-radius: 11px; background: {{th.bg}}; color: #F4EEDF; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center;">{{shuffles}}</span>
+</button>
+</div>
+
+<sc-if value="{{showOverlay}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; background: rgba(6,24,20,.78); display: flex; align-items: center; justify-content: center; padding: 24px;">
+<div role="dialog" aria-label="{{ovTitle}}" style="width: 100%; box-sizing: border-box; padding: 28px 24px 24px; border-radius: 28px; background: #F4EEDF; color: #1B1A14; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center;">
+<div style="font-family: 'Marcellus', serif; font-size: 30px; line-height: 1.2;">{{ovTitle}}</div>
+<div style="font-size: 15px; color: #4D5A55; line-height: 1.5;">{{ovText}}</div>
+<div style="display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 8px;">
+<button onClick="{{ovPrimary}}" style="height: 56px; border-radius: 28px; border: 0; background: {{th.bg}}; color: #F4EEDF; font-size: 17px; font-weight: 800;">{{ovPrimaryLabel}}</button>
+<a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 26px; border: 2px solid {{th.bg}}; color: {{th.bg}}; font-size: 16px; font-weight: 700; box-sizing: border-box;">В меню</a>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dimBlocked":{"editor":"boolean","default":true},"$preview":{"width":412,"height":915}}'>
+class Component extends DCLogic {
+
+  // Table colour is chosen on the Settings screen and kept in this browser's storage.
+  readFelt() { try { return localStorage.getItem('mj-felt') || 'jade'; } catch (e) { return 'jade'; } }
+  theme() {
+    const T = {
+      jade:   { bg: '#0F3A31', board: '#134638', card: '#164B3F', tonal: '#1D5A4B', nav: '#0A2C25', line: '#2B6B58', muted: '#A9C2B8', deep: '#0C322A', dim: '#7F9C91' },
+      night:  { bg: '#16233F', board: '#1B2B4D', card: '#1F3156', tonal: '#2A3F6B', nav: '#101A30', line: '#3A5285', muted: '#AFBCD6', deep: '#132039', dim: '#8593B0' },
+      cherry: { bg: '#3A1620', board: '#451B27', card: '#4D1F2C', tonal: '#5E2A39', nav: '#2C1018', line: '#7A3A4C', muted: '#D3B1B9', deep: '#321219', dim: '#A88690' },
+    };
+    return T[this.readFelt()] || T.jade;
+  }
+  readFlag(k, dflt) { try { const v = localStorage.getItem(k); return v === null ? dflt : v === '1'; } catch (e) { return dflt; } }
+  prefsKey() { return [this.readFelt(), this.readSize(), this.readFlag('mj-dim', 1), this.readFlag('mj-timer', 1)].join('|'); }
+  readSize() { try { return localStorage.getItem('mj-size') || 'normal'; } catch (e) { return 'normal'; } }
+  themeMount() {
+    // Also watches the tile size chosen on the Settings screen.
+    this._felt = this.prefsKey();
+    this._feltPoll = setInterval(() => { const f = this.prefsKey(); if (f !== this._felt) { this._felt = f; this.forceUpdate(); } }, 700);
+  }
+  themeUnmount() { clearInterval(this._feltPoll); }
+  constructor(props) {
+    super(props);
+    this.state = this.freshState(15);
+  }
+  rng(seed) {
+    let a = seed >>> 0;
+    return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  layout() {
+    const P = [];
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 8; c++) {
+      if ((r === 0 || r === 4) && (c === 0 || c === 7)) continue;
+      P.push({ c, r, l: 0 });
+    }
+    for (let r = 1; r < 4; r++) for (let c = 1; c < 7; c++) P.push({ c, r, l: 1 });
+    for (let r = 1; r < 4; r++) for (let c = 3; c < 5; c++) P.push({ c, r, l: 2 });
+    P.push({ c: 3, r: 2, l: 3 }, { c: 4, r: 2, l: 3 });
+    return P;
+  }
+  key(p) { return p.c + ',' + p.r + ',' + p.l; }
+  isFree(p, set) {
+    if (set.has(p.c + ',' + p.r + ',' + (p.l + 1))) return false;
+    const L = set.has((p.c - 1) + ',' + p.r + ',' + p.l), R = set.has((p.c + 1) + ',' + p.r + ',' + p.l);
+    return !L || !R;
+  }
+  // Assign faces by removing random free pairs: the board is always solvable.
+  deal(positions, facePairs, rand) {
+    for (let attempt = 0; attempt < 200; attempt++) {
+      const set = new Set(positions.map((p) => this.key(p)));
+      const rest = positions.slice(), faces = facePairs.slice(), out = {};
+      for (let i = faces.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [faces[i], faces[j]] = [faces[j], faces[i]]; }
+      let ok = true;
+      while (rest.length) {
+        const free = rest.filter((p) => this.isFree(p, set));
+        if (free.length < 2) { ok = false; break; }
+        const a = free.splice(Math.floor(rand() * free.length), 1)[0];
+        const b = free[Math.floor(rand() * free.length)];
+        const f = faces.pop();
+        [a, b].forEach((p) => { out[this.key(p)] = f; set.delete(this.key(p)); rest.splice(rest.indexOf(p), 1); });
+      }
+      if (ok) return out;
+    }
+    return null;
+  }
+  allFaces() {
+    const F = [];
+    ['d', 'b', 'c'].forEach((s) => { for (let n = 1; n <= 9; n++) F.push(s + n); });
+    ['wE', 'wS', 'wW', 'wN', 'rR', 'rG', 'rW'].forEach((f) => F.push(f));
+    return F;
+  }
+  freshState(seed) {
+    const rand = this.rng(seed), pos = this.layout(), all = this.allFaces();
+    for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+    const pairs = Array.from({ length: pos.length / 2 }, (_, i) => all[i % all.length]);
+    const faces = this.deal(pos, pairs, rand);
+    const tiles = pos.map((p, i) => ({ id: i, c: p.c, r: p.r, l: p.l, face: faces[this.key(p)], gone: false }));
+    return { seed, tiles, sel: null, history: [], score: 0, secs: 0, hints: 3, shuffles: 2, hintPair: null, toast: '', paused: false, won: false };
+  }
+  componentDidMount() {
+    this.themeMount();
+    this.timer = setInterval(() => {
+      const s = this.state;
+      if (!s.paused && !s.won) this.setState({ secs: s.secs + 1 });
+    }, 1000);
+  }
+  componentWillUnmount() { this.themeUnmount(); clearInterval(this.timer); clearTimeout(this.toastT); }
+  flash(msg) {
+    clearTimeout(this.toastT);
+    this.setState({ toast: msg });
+    this.toastT = setTimeout(() => this.setState({ toast: '' }), 1600);
+  }
+  liveSet(tiles) { return new Set(tiles.filter((t) => !t.gone).map((t) => this.key(t))); }
+  freePairs(tiles) {
+    const set = this.liveSet(tiles), by = {};
+    tiles.forEach((t) => { if (!t.gone && this.isFree(t, set)) (by[t.face] = by[t.face] || []).push(t.id); });
+    return Object.values(by).filter((a) => a.length > 1);
+  }
+  tap(t) {
+    const s = this.state;
+    if (s.paused || s.won) return;
+    if (!this.isFree(t, this.liveSet(s.tiles))) { this.flash('Эта фишка заблокирована'); return; }
+    if (s.sel === t.id) { this.setState({ sel: null }); return; }
+    const other = s.sel === null ? null : s.tiles[s.sel];
+    if (other && other.face === t.face) {
+      const tiles = s.tiles.map((x) => (x.id === t.id || x.id === other.id ? { ...x, gone: true } : x));
+      const won = tiles.every((x) => x.gone);
+      this.setState({ tiles, sel: null, hintPair: null, history: s.history.concat([[other.id, t.id]]), score: s.score + 40 + (won ? 500 : 0), won });
+    } else {
+      this.setState({ sel: t.id });
+    }
+  }
+  renderVals() {
+    const s = this.state, fs = this.readSize() === 'large' ? 21 : 17, tw = 2.6 * fs, th = 3.4 * fs, ox = 6, oy = 7, dim = this.readFlag('mj-dim', this.props.dimBlocked ?? true), showTimer = this.readFlag('mj-timer', true);
+    const set = this.liveSet(s.tiles), thm = this.theme();
+    const NAMES = { d: 'Точки', b: 'Бамбук', c: 'Знаки' };
+    const label = (f) => NAMES[f[0]] ? NAMES[f[0]] + ' ' + f.slice(1) : ({ wE: 'Ветер восток', wS: 'Ветер юг', wW: 'Ветер запад', wN: 'Ветер север', rR: 'Красный дракон', rG: 'Зелёный дракон', rW: 'Белый дракон' })[f];
+    const live = s.tiles.filter((t) => !t.gone).sort((a, b) => a.l - b.l || a.r - b.r || a.c - b.c);
+    const tiles = live.map((t) => {
+      const free = this.isFree(t, set);
+      const hinted = s.hintPair && s.hintPair.indexOf(t.id) >= 0;
+      return {
+        face: t.face, x: t.c * tw - t.l * ox + 3 * ox, y: t.r * th - t.l * oy + 3 * oy,
+        state: s.sel === t.id ? 'selected' : hinted ? 'hint' : (!free && dim ? 'blocked' : 'normal'),
+        label: label(t.face) + (free ? '' : ', заблокирована'),
+        tap: () => this.tap(t),
+      };
+    });
+    const moves = s.won ? 0 : this.freePairs(s.tiles).reduce((n, a) => n + a.length * (a.length - 1) / 2, 0);
+    const mm = String(Math.floor(s.secs / 60)).padStart(2, '0'), ss = String(s.secs % 60).padStart(2, '0');
+    const showOverlay = s.paused || s.won;
+    return {
+      th: thm, tiles, fs, tw, tileH: th, boardW: Math.round(8 * tw + 3 * ox + 6), boardH: Math.round(5 * th + 3 * oy + 8),
+      time: mm + ':' + ss, score: s.score.toLocaleString('ru-RU'), left: live.length,
+      hints: s.hints, shuffles: s.shuffles,
+      status: s.won ? 'Поле очищено!' : moves ? 'Доступно пар: ' + moves : 'Ходов нет — перемешайте',
+      statusColor: moves || s.won ? thm.muted : '#F08A4B',
+      hasToast: !!s.toast, toast: s.toast,
+      showOverlay,
+      ovTitle: s.won ? 'Поле очищено!' : 'Пауза',
+      showTimer, statCols: showTimer ? 3 : 2,
+      ovText: s.won ? (showTimer ? 'Время ' + mm + ':' + ss + ' · ' : '') + s.score.toLocaleString('ru-RU') + ' очков' : 'Таймер остановлен. Фишки ждут вас.',
+      ovPrimaryLabel: s.won ? 'Сыграть ещё' : 'Продолжить',
+      ovPrimary: () => (s.won ? this.setState(this.freshState(s.seed + 1)) : this.setState({ paused: false })),
+      togglePause: () => this.setState({ paused: !s.paused }),
+      newGame: () => this.setState(this.freshState(s.seed + 1)),
+      undo: () => {
+        const last = s.history[s.history.length - 1];
+        if (!last) { this.flash('Нечего отменять'); return; }
+        this.setState({ tiles: s.tiles.map((x) => (last.indexOf(x.id) >= 0 ? { ...x, gone: false } : x)), history: s.history.slice(0, -1), sel: null, hintPair: null, score: Math.max(0, s.score - 40), won: false });
+      },
+      hint: () => {
+        if (s.hints <= 0) { this.flash('Подсказки закончились'); return; }
+        const p = this.freePairs(s.tiles)[0];
+        if (!p) { this.flash('Пар нет — перемешайте'); return; }
+        this.setState({ hintPair: [p[0], p[1]], hints: s.hints - 1, sel: null });
+      },
+      shuffle: () => {
+        if (s.shuffles <= 0) { this.flash('Перемешивания закончились'); return; }
+        const rest = s.tiles.filter((t) => !t.gone);
+        const counts = {};
+        rest.forEach((t) => { counts[t.face] = (counts[t.face] || 0) + 1; });
+        const pairs = [];
+        Object.keys(counts).forEach((f) => { for (let i = 0; i < counts[f] / 2; i++) pairs.push(f); });
+        const faces = this.deal(rest, pairs, this.rng(s.seed * 31 + s.shuffles + rest.length));
+        if (!faces) return;
+        this.setState({ tiles: s.tiles.map((t) => (t.gone ? t : { ...t, face: faces[this.key(t)] })), shuffles: s.shuffles - 1, sel: null, hintPair: null });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
