@@ -23,4 +23,10 @@ APK будет в `app/build/outputs/apk/debug/`.
 ./gradlew -PengineOnly=true :engine:test
 ```
 
+Скриншоты всех экранов и прохождение уровня целиком (Robolectric + Roborazzi, эмулятор не нужен). Картинки появятся в `app/build/outputs/roborazzi/`, копии лежат в `screenshots/`:
+
+```bash
+./gradlew :app:recordRoborazziDebug
+```
+
 Шрифты Marcellus и Manrope распространяются по лицензии SIL OFL (см. `app/licenses/`).
