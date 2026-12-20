@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Mahjong Classic — тайлы и токены</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Marcellus&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1300px; height: 940px; box-sizing: border-box; padding: 56px; background: #0F3A31; color: #F4EEDF; font-family: 'Manrope', sans-serif; display: flex; gap: 56px;">
+<div style="display: flex; flex-direction: column; gap: 24px; width: 700px;">
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<h1 style="margin: 0; font-family: 'Marcellus', serif; font-weight: 400; font-size: 44px;">Набор тайлов</h1>
+<p style="margin: 0; font-size: 16px; color: #A9C2B8; line-height: 1.5;">34 лица классического набора. Тайл — компонент с объёмным торцом из двух слоёв: кость и тень. Масштаб задаётся одним размером шрифта.</p>
+</div>
+<sc-for list="{{suits}}" as="s" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #E0B354;">{{s.name}}</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap;">
+<sc-for list="{{s.faces}}" as="f" hint-placeholder-count="9">
+<dc-import name="Tile" face="{{f}}" size="24" hint-size="67px,87px"></dc-import>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 32px; flex-grow: 1;">
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<div style="font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #E0B354;">СОСТОЯНИЯ ТАЙЛА</div>
+<div style="display: flex; gap: 20px;">
+<sc-for list="{{states}}" as="st" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+<dc-import name="Tile" face="b5" state="{{st.id}}" size="24" hint-size="67px,87px"></dc-import>
+<span style="font-size: 13px; font-weight: 700; color: #A9C2B8;">{{st.label}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<div style="font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #E0B354;">ЦВЕТА</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+<sc-for list="{{colors}}" as="c" hint-placeholder-count="10">
+<div style="display: flex; align-items: center; gap: 12px;">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: {{c.hex}}; box-shadow: inset 0 0 0 1px rgba(244,238,223,.25);"></div>
+<div style="display: flex; flex-direction: column;">
+<span style="font-size: 14px; font-weight: 700;">{{c.name}}</span>
+<span style="font-size: 12px; color: #A9C2B8;">{{c.hex}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px;">
+<div style="font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #E0B354;">ТИПОГРАФИКА</div>
+<div style="display: flex; align-items: baseline; gap: 16px;"><span style="font-family: 'Marcellus', serif; font-size: 36px;">Marcellus</span><span style="font-size: 13px; color: #A9C2B8;">заголовки, 22–50</span></div>
+<div style="display: flex; align-items: baseline; gap: 16px;"><span style="font-size: 24px; font-weight: 800;">Manrope</span><span style="font-size: 13px; color: #A9C2B8;">интерфейс, 12–22, 600–800</span></div>
+<div style="display: flex; align-items: baseline; gap: 16px;"><span style="font-family: 'Noto Serif SC', serif; font-size: 28px; font-weight: 900;">中 發 東 萬</span><span style="font-size: 13px; color: #A9C2B8;">Noto Serif SC, лица тайлов</span></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1300,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const nine = (s) => Array.from({ length: 9 }, (_, i) => s + (i + 1));
+    return {
+      suits: [
+        { name: 'ТОЧКИ', faces: nine('d') },
+        { name: 'БАМБУК', faces: nine('b') },
+        { name: 'ЗНАКИ', faces: nine('c') },
+        { name: 'ВЕТРЫ И ДРАКОНЫ', faces: ['wE', 'wS', 'wW', 'wN', 'rR', 'rG', 'rW'] },
+      ],
+      states: [
+        { id: 'normal', label: 'Свободен' },
+        { id: 'selected', label: 'Выбран' },
+        { id: 'hint', label: 'Подсказка' },
+        { id: 'blocked', label: 'Заблокирован' },
+      ],
+      colors: [
+        { name: 'Сукно', hex: '#0F3A31' },
+        { name: 'Поле', hex: '#134638' },
+        { name: 'Карточка', hex: '#164B3F' },
+        { name: 'Кнопка тональная', hex: '#1D5A4B' },
+        { name: 'Кость', hex: '#FBF6EA' },
+        { name: 'Торец', hex: '#D6C192' },
+        { name: 'Золото', hex: '#E0B354' },
+        { name: 'Киноварь', hex: '#C8372D' },
+        { name: 'Бамбук', hex: '#1F7A4D' },
+        { name: 'Синие точки', hex: '#1E5AA8' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

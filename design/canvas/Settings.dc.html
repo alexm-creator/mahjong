@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Mahjong Classic — настройки</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Marcellus&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #E0B354;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 412px; height: 1060px; box-sizing: border-box; background: {{th.bg}}; color: #F4EEDF; font-family: 'Manrope', sans-serif; display: flex; flex-direction: column; overflow: hidden;">
+<div style="display: flex; align-items: center; gap: 8px; padding: 24px 12px 8px;">
+<a href="Main.dc.html" aria-label="Назад" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center;">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+</a>
+<h1 style="margin: 0; font-family: 'Marcellus', serif; font-weight: 400; font-size: 28px;">Настройки</h1>
+</div>
+
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 20px; padding: 8px 16px 28px;">
+
+<section style="display: flex; flex-direction: column; gap: 8px;">
+<h2 style="margin: 0 0 0 8px; font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #E0B354;">ЗВУК И ОТКЛИК</h2>
+<div style="border-radius: 24px; background: {{th.card}}; padding: 4px 0;">
+<sc-for list="{{soundRows}}" as="row" hint-placeholder-count="3">
+<button role="switch" aria-checked="{{row.on}}" onClick="{{row.toggle}}" style="display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 8px 16px; border: 0; background: transparent; text-align: left;">
+<span style="width: 40px; height: 40px; border-radius: 12px; background: {{th.tonal}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{row.icon}}"/></svg>
+</span>
+<span style="display: flex; flex-direction: column; flex-grow: 1;">
+<span style="font-size: 16px; font-weight: 700;">{{row.title}}</span>
+<span style="font-size: 13px; color: {{th.muted}};">{{row.sub}}</span>
+</span>
+<span style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; background: {{row.track}}; border: 2px solid {{row.trackBorder}}; display: flex; align-items: center; justify-content: {{row.align}}; padding: 0 4px; flex-shrink: 0;">
+<span style="width: {{row.knob}}px; height: {{row.knob}}px; border-radius: 50%; background: {{row.knobBg}};"></span>
+</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px;">
+<h2 style="margin: 0 0 0 8px; font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #E0B354;">ИГРА</h2>
+<div style="border-radius: 24px; background: {{th.card}}; padding: 4px 0;">
+<sc-for list="{{gameRows}}" as="row" hint-placeholder-count="2">
+<button role="switch" aria-checked="{{row.on}}" onClick="{{row.toggle}}" style="display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 8px 16px; border: 0; background: transparent; text-align: left;">
+<span style="width: 40px; height: 40px; border-radius: 12px; background: {{th.tonal}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{row.icon}}"/></svg>
+</span>
+<span style="display: flex; flex-direction: column; flex-grow: 1;">
+<span style="font-size: 16px; font-weight: 700;">{{row.title}}</span>
+<span style="font-size: 13px; color: {{th.muted}};">{{row.sub}}</span>
+</span>
+<span style="width: 52px; height: 32px; box-sizing: border-box; border-radius: 16px; background: {{row.track}}; border: 2px solid {{row.trackBorder}}; display: flex; align-items: center; justify-content: {{row.align}}; padding: 0 4px; flex-shrink: 0;">
+<span style="width: {{row.knob}}px; height: {{row.knob}}px; border-radius: 50%; background: {{row.knobBg}};"></span>
+</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px;">
+<h2 style="margin: 0 0 0 8px; font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #E0B354;">ОФОРМЛЕНИЕ</h2>
+<div style="display: flex; flex-direction: column; gap: 18px; border-radius: 24px; background: {{th.card}}; padding: 16px;">
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<span style="font-size: 16px; font-weight: 700;">Цвет стола</span>
+<div role="radiogroup" aria-label="Цвет стола" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
+<sc-for list="{{felts}}" as="f" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{f.on}}" onClick="{{f.pick}}" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0; border-radius: 18px; border: 2px solid {{f.border}}; background: {{th.nav}};">
+<span style="width: 44px; height: 44px; border-radius: 50%; background: {{f.hex}}; box-shadow: 0 0 0 2px {{th.nav}}, 0 0 0 4px rgba(244,238,223,.55);"></span>
+<span style="font-size: 13px; font-weight: 700;">{{f.name}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<span style="font-size: 16px; font-weight: 700;">Размер фишек</span>
+<div role="radiogroup" aria-label="Размер фишек" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; border-radius: 24px; background: {{th.bg}}; gap: 4px;">
+<sc-for list="{{sizes}}" as="sz" hint-placeholder-count="2">
+<button role="radio" aria-checked="{{sz.on}}" onClick="{{sz.pick}}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 64px; border-radius: 20px; border: 0; background: {{sz.bg}}; color: {{sz.fg}}; font-size: 15px; font-weight: 800;">
+<dc-import name="Tile" face="rR" size="{{sz.tile}}" hint-size="40px,52px"></dc-import>
+{{sz.name}}
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px;">
+<h2 style="margin: 0 0 0 8px; font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #E0B354;">ПРОЧЕЕ</h2>
+<div style="border-radius: 24px; background: {{th.card}}; padding: 4px 0;">
+<a href="#" style="display: flex; align-items: center; gap: 14px; height: 56px; box-sizing: border-box; padding: 0 16px;">
+<span style="flex-grow: 1; font-size: 16px; font-weight: 700;">Язык</span>
+<span style="font-size: 14px; color: {{th.muted}};">Русский</span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{th.muted}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a>
+<a href="HowTo.dc.html" style="display: flex; align-items: center; gap: 14px; height: 56px; box-sizing: border-box; padding: 0 16px;">
+<span style="flex-grow: 1; font-size: 16px; font-weight: 700;">Как играть</span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{th.muted}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a>
+<a href="#" style="display: flex; align-items: center; gap: 14px; height: 56px; box-sizing: border-box; padding: 0 16px;">
+<span style="flex-grow: 1; font-size: 16px; font-weight: 700;">Сбросить прогресс</span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F08A4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+</a>
+</div>
+</section>
+<p style="margin: 0; text-align: center; font-size: 12px; color: {{th.muted}};">Mahjong Classic · версия [X.Y]</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":412,"height":1060}}'>
+class Component extends DCLogic {
+
+  // Table colour is chosen on the Settings screen and kept in this browser's storage.
+  readFlag(k, dflt) { try { const v = localStorage.getItem(k); return v === null ? dflt : v === '1'; } catch (e) { return dflt; } }
+  readSize() { try { return localStorage.getItem('mj-size') || 'normal'; } catch (e) { return 'normal'; } }
+  readFelt() { try { return localStorage.getItem('mj-felt') || 'jade'; } catch (e) { return 'jade'; } }
+  theme() {
+    const T = {
+      jade:   { bg: '#0F3A31', board: '#134638', card: '#164B3F', tonal: '#1D5A4B', nav: '#0A2C25', line: '#2B6B58', muted: '#A9C2B8', deep: '#0C322A', dim: '#7F9C91' },
+      night:  { bg: '#16233F', board: '#1B2B4D', card: '#1F3156', tonal: '#2A3F6B', nav: '#101A30', line: '#3A5285', muted: '#AFBCD6', deep: '#132039', dim: '#8593B0' },
+      cherry: { bg: '#3A1620', board: '#451B27', card: '#4D1F2C', tonal: '#5E2A39', nav: '#2C1018', line: '#7A3A4C', muted: '#D3B1B9', deep: '#321219', dim: '#A88690' },
+    };
+    return T[this.readFelt()] || T.jade;
+  }
+  themeMount() {
+    this._felt = this.readFelt();
+    this._feltPoll = setInterval(() => { const f = this.readFelt(); if (f !== this._felt) { this._felt = f; this.forceUpdate(); } }, 700);
+  }
+  themeUnmount() { clearInterval(this._feltPoll); }
+  componentDidMount() { this.themeMount(); }
+  componentWillUnmount() { this.themeUnmount(); }
+  constructor(props) {
+    super(props);
+    this.state = { sound: true, music: false, vibro: true, dim: this.readFlag('mj-dim', true), timer: this.readFlag('mj-timer', true), felt: this.readFelt(), size: this.readSize() };
+  }
+  sw(key, title, sub, icon) {
+    const on = !!this.state[key];
+    return {
+      title, sub, icon, on: on ? 'true' : 'false',
+      toggle: () => {
+        const v = !this.state[key];
+        if (key === 'dim' || key === 'timer') { try { localStorage.setItem('mj-' + key, v ? '1' : '0'); } catch (e) {} }
+        this.setState({ [key]: v });
+      },
+      track: on ? '#E0B354' : 'transparent', trackBorder: on ? '#E0B354' : this.theme().dim,
+      align: on ? 'flex-end' : 'flex-start', knob: on ? 22 : 16, knobBg: on ? '#1B1A14' : this.theme().muted,
+    };
+  }
+  renderVals() {
+    const s = this.state, th = this.theme();
+    const FELTS = [
+      { id: 'jade', name: 'Нефрит', hex: '#0F3A31' },
+      { id: 'night', name: 'Ночь', hex: '#1B2A4A' },
+      { id: 'cherry', name: 'Вишня', hex: '#4A1A24' },
+    ];
+        return {
+      th,
+      soundRows: [
+        this.sw('sound', 'Звуки', 'Стук фишек и эффекты', 'M11 5L6 9H3v6h3l5 4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12'),
+        this.sw('music', 'Музыка', 'Спокойная мелодия в игре', 'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z'),
+        this.sw('vibro', 'Вибрация', 'Отклик при совпадении пары', 'M8 3h8v18H8zM4 8v8M20 8v8'),
+      ],
+      gameRows: [
+        this.sw('dim', 'Затемнять закрытые', 'Сразу видно свободные фишки', 'M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18'),
+        this.sw('timer', 'Показывать таймер', 'Время влияет на звёзды', 'M12 8v5l3 2M9 2h6M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16z'),
+      ],
+      felts: FELTS.map((f) => ({ ...f, on: f.id === s.felt ? 'true' : 'false', border: f.id === s.felt ? '#E0B354' : 'transparent', pick: () => { try { localStorage.setItem('mj-felt', f.id); } catch (e) {} this._felt = f.id; this.setState({ felt: f.id }); } })),
+      sizes: [
+        { id: 'normal', name: 'Обычный', tile: 13 },
+        { id: 'large', name: 'Крупный', tile: 16 },
+      ].map((z) => ({ ...z, on: z.id === s.size ? 'true' : 'false', bg: z.id === s.size ? '#F4EEDF' : 'transparent', fg: z.id === s.size ? th.bg : '#F4EEDF', pick: () => { try { localStorage.setItem('mj-size', z.id); } catch (e) {} this.setState({ size: z.id }); } })),
+    };
+  }
+}
+</script>
+</body>
+</html>

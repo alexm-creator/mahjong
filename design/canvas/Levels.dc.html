@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Mahjong Classic — уровни</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Marcellus&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 412px; height: 915px; box-sizing: border-box; background: {{th.bg}}; color: #F4EEDF; font-family: 'Manrope', sans-serif; display: flex; flex-direction: column; overflow: hidden;">
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 24px 20px 16px; flex-grow: 1;">
+<div style="display: flex; align-items: center; gap: 8px; margin-left: -8px;">
+<a href="Main.dc.html" aria-label="Назад" style="width: 48px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center;">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+</a>
+<h1 style="margin: 0; flex-grow: 1; font-family: 'Marcellus', serif; font-weight: 400; font-size: 28px;">Уровни</h1>
+<div style="display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px 0 10px; border-radius: 18px; background: {{th.card}}; font-size: 14px; font-weight: 700;">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="#E0B354" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+<span>36 / 60</span>
+</div>
+</div>
+
+<div role="tablist" aria-label="Главы" style="display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px;">
+<button role="tab" aria-selected="true" style="flex-shrink: 0; height: 40px; padding: 0 16px; border-radius: 20px; border: 0; background: #F4EEDF; color: {{th.bg}}; font-size: 14px; font-weight: 800;">Нефритовый сад</button>
+<button role="tab" aria-selected="false" style="flex-shrink: 0; height: 40px; padding: 0 16px; border-radius: 20px; border: 1px solid {{th.line}}; background: transparent; color: #F4EEDF; font-size: 14px; font-weight: 700;">Красный дворец</button>
+<button role="tab" aria-selected="false" style="flex-shrink: 0; height: 40px; padding: 0 16px; border-radius: 20px; border: 1px solid {{th.line}}; background: transparent; color: #F4EEDF; font-size: 14px; font-weight: 700;">Лунные врата</button>
+</div>
+
+<div style="display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 24px; background: {{th.card}};">
+<div style="width: 56px; height: 56px; border-radius: 16px; background: #1F7A4D; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: 30px; color: #F4EEDF;">玉</div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1;">
+<div style="display: flex; justify-content: space-between; align-items: baseline;">
+<span style="font-size: 16px; font-weight: 800;">Глава 1</span>
+<span style="font-size: 13px; font-weight: 700; color: {{th.muted}};">14 из 20</span>
+</div>
+<div style="height: 8px; border-radius: 4px; background: {{th.bg}}; overflow: hidden;"><div style="width: 70%; height: 100%; border-radius: 4px; background: #E0B354;"></div></div>
+<span style="font-size: 13px; color: {{th.muted}};">Пройдите все уровни, чтобы открыть «Красный дворец»</span>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;">
+<sc-for list="{{levels}}" as="lv" hint-placeholder-count="20">
+<a href="{{lv.href}}" aria-label="{{lv.aria}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; height: 88px; box-sizing: border-box; border-radius: 20px; background: {{lv.bg}}; color: {{lv.fg}}; border: 2px solid {{lv.border}}; box-shadow: {{lv.shadow}};">
+<sc-if value="{{lv.locked}}" hint-placeholder-val="{{false}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+<span style="font-size: 13px; font-weight: 700;">{{lv.n}}</span>
+</sc-if>
+<sc-if value="{{lv.open}}" hint-placeholder-val="{{true}}">
+<span style="font-size: 26px; font-weight: 800; line-height: 1;">{{lv.n}}</span>
+<span style="display: flex; gap: 2px;">
+<sc-for list="{{lv.stars}}" as="st" hint-placeholder-count="3">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="{{st.fill}}" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+</sc-for>
+</span>
+</sc-if>
+</a>
+</sc-for>
+</div>
+</div>
+
+<nav aria-label="Основная навигация" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: 80px; background: {{th.nav}}; padding: 12px 8px 16px; box-sizing: border-box;">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: {{th.muted}};">
+<span style="display: flex; align-items: center; justify-content: center; width: 64px; height: 32px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></span>Главная</a>
+<a href="Levels.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 700;">
+<span style="display: flex; align-items: center; justify-content: center; width: 64px; height: 32px; border-radius: 16px; background: {{th.line}};"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Уровни</a>
+<a href="Game.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: {{th.muted}};">
+<span style="display: flex; align-items: center; justify-content: center; width: 64px; height: 32px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>День</a>
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: {{th.muted}};">
+<span style="display: flex; align-items: center; justify-content: center; width: 64px; height: 32px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Профиль</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"current":{"editor":"int","min":1,"max":20,"default":15},"$preview":{"width":412,"height":915}}'>
+class Component extends DCLogic {
+
+  // Table colour is chosen on the Settings screen and kept in this browser's storage.
+  readFelt() { try { return localStorage.getItem('mj-felt') || 'jade'; } catch (e) { return 'jade'; } }
+  theme() {
+    const T = {
+      jade:   { bg: '#0F3A31', board: '#134638', card: '#164B3F', tonal: '#1D5A4B', nav: '#0A2C25', line: '#2B6B58', muted: '#A9C2B8', deep: '#0C322A', dim: '#7F9C91' },
+      night:  { bg: '#16233F', board: '#1B2B4D', card: '#1F3156', tonal: '#2A3F6B', nav: '#101A30', line: '#3A5285', muted: '#AFBCD6', deep: '#132039', dim: '#8593B0' },
+      cherry: { bg: '#3A1620', board: '#451B27', card: '#4D1F2C', tonal: '#5E2A39', nav: '#2C1018', line: '#7A3A4C', muted: '#D3B1B9', deep: '#321219', dim: '#A88690' },
+    };
+    return T[this.readFelt()] || T.jade;
+  }
+  themeMount() {
+    this._felt = this.readFelt();
+    this._feltPoll = setInterval(() => { const f = this.readFelt(); if (f !== this._felt) { this._felt = f; this.forceUpdate(); } }, 700);
+  }
+  themeUnmount() { clearInterval(this._feltPoll); }
+  componentDidMount() { this.themeMount(); }
+  componentWillUnmount() { this.themeUnmount(); }
+  renderVals() {
+    const cur = this.props.current ?? 15, th = this.theme();
+    const pattern = [3, 3, 2, 3, 3, 1, 3, 2, 3, 3, 2, 3, 2, 3, 3, 2, 3, 3, 3, 2];
+    const levels = Array.from({ length: 20 }, (_, i) => {
+      const n = i + 1, done = n < cur, now = n === cur, locked = n > cur;
+      const got = done ? pattern[i] : 0;
+      return {
+        n, locked, open: !locked,
+        href: locked ? '#' : 'Game.dc.html',
+        aria: locked ? 'Уровень ' + n + ', закрыт' : now ? 'Уровень ' + n + ', текущий' : 'Уровень ' + n + ', звёзд: ' + got,
+        bg: now ? '#E0B354' : done ? th.card : th.deep,
+        fg: now ? '#1B1A14' : locked ? th.dim : '#F4EEDF',
+        border: now ? '#F4D58A' : done ? th.tonal : th.card,
+        shadow: now ? '0 5px 0 #A57A24' : 'none',
+        stars: [0, 1, 2].map((k) => ({ fill: k < got ? '#E0B354' : (now ? 'rgba(27,26,20,.28)' : th.line) })),
+      };
+    });
+    return { levels, th };
+  }
+}
+</script>
+</body>
+</html>

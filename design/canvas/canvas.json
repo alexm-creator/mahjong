@@ -1,0 +1,107 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-20T10:00:00Z"
+ },
+ "title": "Mahjong Classic — Android",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 412,
+   "h": 915,
+   "title": "Главный экран",
+   "is_interactive": true,
+   "radius": 28
+  },
+  "Levels.dc.html": {
+   "x": 492,
+   "y": 0,
+   "w": 412,
+   "h": 915,
+   "title": "Уровни",
+   "is_interactive": true,
+   "radius": 28
+  },
+  "Game.dc.html": {
+   "x": 984,
+   "y": 0,
+   "w": 412,
+   "h": 915,
+   "title": "Игровое поле (играбельно)",
+   "is_interactive": true,
+   "radius": 28
+  },
+  "Win.dc.html": {
+   "x": 1476,
+   "y": 0,
+   "w": 412,
+   "h": 915,
+   "title": "Поле очищено"
+  },
+  "TileKit.dc.html": {
+   "x": 0,
+   "y": 1035,
+   "w": 1300,
+   "h": 940,
+   "title": "Набор тайлов и токены"
+  },
+  "Tile.dc.html": {
+   "x": 1380,
+   "y": 1035,
+   "w": 60,
+   "h": 76,
+   "title": "Компонент тайла"
+  },
+  "Settings.dc.html": {
+   "x": 1968,
+   "y": 0,
+   "w": 412,
+   "h": 1060,
+   "title": "Настройки (полная длина прокрутки)",
+   "is_interactive": true,
+   "radius": 28
+  },
+  "HowTo.dc.html": {
+   "x": 2460,
+   "y": 0,
+   "w": 412,
+   "h": 915,
+   "title": "Как играть",
+   "is_interactive": true,
+   "radius": 28
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Levels.dc.html",
+  "Game.dc.html",
+  "Win.dc.html",
+  "Settings.dc.html",
+  "HowTo.dc.html",
+  "TileKit.dc.html",
+  "Tile.dc.html"
+ ],
+ "notes": {
+  "title": {
+   "x": 0,
+   "y": -300,
+   "text": "Mahjong Classic · Android",
+   "kind": "title1",
+   "maxW": 2872
+  },
+  "about": {
+   "x": 2952,
+   "y": 0,
+   "w": 320,
+   "text": "Стиль «Нефрит и слоновая кость»: зелёное сукно стола, костяные тайлы с объёмным торцом, золото для главных действий, киноварь для драконов и иероглифов.\n\nЭкраны 412×915 dp (типичный Android-телефон). Игровое поле играбельно: нажимайте две свободные одинаковые фишки. Работают «Отмена», «Подсказка», «Перемешать» и пауза.",
+   "fill": "teal"
+  }
+ },
+ "designSystems": []
+}
